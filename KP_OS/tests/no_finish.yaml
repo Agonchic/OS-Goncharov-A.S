@@ -1,0 +1,19 @@
+jobs:
+  - id: 1
+    cmd: "sleep 1"
+    deps: [6]
+  - id: 2
+    cmd: "sleep 1"
+    deps: []
+  - id: 3
+    cmd: "sleep 1"
+    deps: []
+  - id: 4
+    cmd: "sleep 1"
+    deps: [1, 2]
+  - id: 5
+    cmd: "sleep 1"
+    deps: [3]
+  - id: 6
+    cmd: "sleep 1"
+    deps: [4, 5]

@@ -1,0 +1,19 @@
+jobs:
+  - id: 6
+    cmd: "true"
+    deps: [4, 5]
+  - id: 5
+    cmd: "true"
+    deps: [3]
+  - id: 4
+    cmd: "true"
+    deps: [1, 2]
+  - id: 3
+    cmd: "true"
+    deps: []
+  - id: 2
+    cmd: "true"
+    deps: []
+  - id: 1
+    cmd: "true"
+    deps: []

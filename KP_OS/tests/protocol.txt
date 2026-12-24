@@ -1,0 +1,69 @@
+gcc -Wall -Wextra -O2 -c main.c -o main.o
+gcc -Wall -Wextra -O2 -c yaml_parser.c -o yaml_parser.o
+gcc -Wall -Wextra -O2 -c dag_check.c -o dag_check.o
+gcc -Wall -Wextra -O2 -c scheduler.c -o scheduler.o
+gcc -Wall -Wextra -O2 -o dag_scheduler main.o yaml_parser.o dag_check.o scheduler.o
+
+$ ./dag_scheduler dag.yaml
+DAG корректен: 6 джоб
+[start] job 1 (pid 30)
+[done]  job 1
+[start] job 2 (pid 32)
+[done]  job 2
+[start] job 3 (pid 34)
+[done]  job 3
+[start] job 4 (pid 36)
+[done]  job 4
+[start] job 5 (pid 38)
+[done]  job 5
+[start] job 6 (pid 40)
+[done]  job 6
+OK (код 0)
+
+$ ./dag_scheduler tests/cycle.yaml
+DAG: обнаружен цикл
+DAG не прошёл проверку
+OK (код 1)
+
+$ ./dag_scheduler tests/disconnected.yaml
+DAG: граф не связный (джоба 3)
+DAG не прошёл проверку
+OK (код 1)
+
+$ ./dag_scheduler tests/no_finish.yaml
+DAG: обнаружен цикл
+DAG не прошёл проверку
+OK (код 1)
+
+$ ./dag_scheduler tests/failure.yaml
+DAG корректен: 6 джоб
+[start] job 1 (pid 66)
+[done]  job 1
+[start] job 2 (pid 68)
+[done]  job 2
+[start] job 3 (pid 70)
+[fail]  job 3 — прерывание DAG
+OK (код 1)
+
+$ ./dag_scheduler tests/unknown.yaml
+DAG: неизвестный id в deps
+DAG не прошёл проверку
+OK (код 1)
+
+$ ./dag_scheduler tests/reordered.yaml
+DAG корректен: 6 джоб
+[start] job 3 (pid 83)
+[done]  job 3
+[start] job 5 (pid 84)
+[done]  job 5
+[start] job 2 (pid 85)
+[done]  job 2
+[start] job 1 (pid 86)
+[done]  job 1
+[start] job 4 (pid 87)
+[done]  job 4
+[start] job 6 (pid 88)
+[done]  job 6
+OK (код 0)
+
+Все 7 тестов пройдены.
